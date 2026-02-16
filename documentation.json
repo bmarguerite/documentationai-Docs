@@ -52,6 +52,11 @@
                     "icon": "lucide-palette"
                   },
                   {
+                    "title": "Knowledge Base",
+                    "path": "chatbot-knowledge-base",
+                    "icon": "brain"
+                  },
+                  {
                     "title": "Features",
                     "path": "features",
                     "icon": "file-text"
@@ -136,6 +141,15 @@
                 "icon": "history"
               }
             ]
+          }
+        ]
+      },
+      {
+        "language": "fr",
+        "tabs": [
+          {
+            "tab": "Groups",
+            "pages": []
           }
         ]
       }

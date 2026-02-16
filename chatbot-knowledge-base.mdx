@@ -1,0 +1,190 @@
+---
+title: Knowledge Base
+description: Manage your chatbot's knowledge sources by adding URLs to crawl and uploading files so your AI assistant can answer questions based on your own content.
+---
+
+## Overview
+
+The **Knowledge Base** page is where you manage all the content your chatbot uses to answer visitor questions. Nyao supports two types of knowledge sources: **URLs** (web pages crawled automatically) and **Files** (documents you upload manually).
+
+<Callout kind="info">
+  Access the knowledge base by navigating to **Chatbot > Knowledge Base** in
+  the sidebar of your project dashboard.
+</Callout>
+
+## Source Types
+
+The knowledge base is organized into two tabs:
+
+<Tabs>
+  <Tab title="URLs" icon="link">
+    Web pages that Nyao crawls, chunks, and embeds for semantic search. Each URL
+    entry shows:
+
+    - **Title** — The page title extracted during the crawl
+    - **URL** — The full address of the crawled page
+    - **Status** — Current state (e.g. *Active*)
+    - **Chunks** — Number of text chunks the page was split into
+    - **Embeddings** — Number of vector embeddings generated for retrieval
+
+  </Tab>
+
+  <Tab title="Files" icon="upload">
+    Documents you upload directly. Supported file formats include:
+
+    - **PDF** (`.pdf`)
+    - **Word** (`.doc`, `.docx`)
+    - **Excel** (`.xls`, `.xlsx`)
+    - **PowerPoint** (`.ppt`, `.pptx`)
+    - **CSV** (`.csv`)
+    - **Plain text** (`.txt`)
+
+    <Callout kind="tip">
+      Maximum file size: **2 MB** per file. You can upload multiple files at
+      once using drag-and-drop.
+    </Callout>
+
+  </Tab>
+</Tabs>
+
+## Adding a URL
+
+Add web pages to your chatbot's knowledge base so it can answer questions based on their content.
+
+<Steps>
+  <Step title="Open the Dialog" icon="plus">
+    Click the **Add a URL** button at the top of the URLs tab.
+
+  </Step>
+
+  <Step title="Enter the URL" icon="link">
+    Paste the full URL of the page you want to crawl (e.g.
+    `https://www.douvres-la-delivrande.fr/services-municipaux/police-municipale-3-20.html`).
+
+  </Step>
+
+  <Step title="Save" icon="check">
+    Click **Save**. Nyao will crawl the page, extract its content, split it into
+    chunks, and generate vector embeddings automatically.
+
+    <Callout kind="info">
+      Crawling may take a few seconds depending on the page size. The status
+      will update to **Active** once processing is complete.
+    </Callout>
+
+  </Step>
+</Steps>
+
+## Uploading Files
+
+Upload documents when your content is not available as a web page.
+
+<Steps>
+  <Step title="Switch to Files Tab" icon="folder">
+    Click the **Files** tab at the top of the Knowledge Base page.
+
+  </Step>
+
+  <Step title="Open the Upload Dialog" icon="upload">
+    Click the **Add a file** button. A dialog with a drag-and-drop zone appears.
+
+  </Step>
+
+  <Step title="Select or Drop Files" icon="file">
+    Drag files into the upload zone, or click it to open the file picker. You
+    can add multiple files at once. Each file shows its name, extension, and
+    size.
+
+    <Callout kind="tip">
+      Remove an unwanted file from the list by clicking the trash icon before
+      saving.
+    </Callout>
+
+  </Step>
+
+  <Step title="Save" icon="check">
+    Click **Save** to upload and process all selected files. Nyao extracts text
+    content and generates embeddings for retrieval.
+
+  </Step>
+</Steps>
+
+## Managing Sources
+
+Each knowledge source (URL or file) can be managed directly from the table.
+
+<Columns cols={3}>
+  <Card title="View Details" icon="eye">
+    See the title, URL, chunk count, and embedding count for each source.
+  </Card>
+
+  <Card title="Monitor Status" icon="activity">
+    Track whether a source is Active, processing, or has encountered an error.
+  </Card>
+
+  <Card title="Delete" icon="trash-2">
+    Remove a source and its associated chunks and embeddings by clicking the
+    delete icon.
+  </Card>
+</Columns>
+
+## How It Works
+
+Understanding how Nyao processes your knowledge sources:
+
+<Steps>
+  <Step title="Crawl / Extract" icon="download">
+    For URLs, Nyao fetches the page HTML and converts it to clean text. For
+    files, it extracts text content from the uploaded document.
+
+  </Step>
+
+  <Step title="Chunking" icon="scissors">
+    The extracted text is split into smaller, meaningful chunks. This ensures the
+    AI can retrieve the most relevant passages when answering a question.
+
+  </Step>
+
+  <Step title="Embedding" icon="cpu">
+    Each chunk is transformed into a vector embedding using an AI model. These
+    embeddings power the semantic search that matches visitor questions to
+    relevant content.
+
+  </Step>
+
+  <Step title="Retrieval" icon="search">
+    When a visitor asks a question, Nyao searches through the embeddings to find
+    the most relevant chunks and includes them as context for the AI response.
+
+  </Step>
+</Steps>
+
+<Expandable title="Knowledge Base Data Summary" default-open="false">
+  | Field         | URLs              | Files                          |
+  |---------------|-------------------|--------------------------------|
+  | Source        | Web page URL      | Uploaded document              |
+  | Title         | Extracted from page | Filename                     |
+  | Status        | Active / Error    | Processed / Pending            |
+  | Chunks        | Auto-generated    | Auto-generated                 |
+  | Embeddings    | Auto-generated    | Auto-generated                 |
+  | Max size      | N/A               | 2 MB per file                  |
+  | Formats       | Any public URL    | PDF, Word, Excel, PPT, CSV, TXT |
+</Expandable>
+
+## Next Steps
+
+<Callout kind="tip">
+  A well-maintained knowledge base is the foundation of accurate chatbot
+  responses. Keep your sources up to date for the best results.
+</Callout>
+
+<Columns cols={2}>
+  <Card title="General Settings" icon="settings" href="/concepts/chatbot-settings">
+    Configure chatbot name, description, system prompt, and conversational tone.
+  </Card>
+
+  <Card title="Integrations" icon="plug" href="/concepts/chatbot-integrations">
+    Connect external data sources like Notion, Shopify, or WooCommerce to
+    enrich your knowledge base.
+  </Card>
+</Columns>
